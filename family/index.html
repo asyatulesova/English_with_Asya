@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Family | English with Asya</title>
+<link rel="stylesheet" href="./family.css">
+<script defer src="../english-voice.js"></script>
+<script type="module" src="./family.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../">English with Asya</a>
+    <a href="../">Irregular Verbs</a>
+  </header>
+  <h1 lang="en">My Family</h1>
+  <p class="intro">Выучи слова, исправь подписи в семейном альбоме и расскажи о своей семье по-английски.</p>
+  <nav aria-label="Задания урока">
+    <button type="button" data-mode="words" aria-pressed="true">Семья</button>
+    <button type="button" data-mode="grammar" aria-pressed="false">Мой, твой, наш · am, is, are</button>
+    <button type="button" data-mode="album" aria-pressed="false">Семейный альбом</button>
+    <button type="button" data-mode="story" aria-pressed="false">Расскажи о семье</button>
+  </nav>
+  <p class="instruction" id="instruction"></p>
+  <details id="family-tree" hidden>
+    <summary>Кто есть кто в альбоме?</summary>
+    <ul>
+      <li>Лили и Макс — сестра и брат.</li>
+      <li>Анна и Том — их мама и папа.</li>
+      <li>Роза и Иван — их бабушка и дедушка.</li>
+      <li>Нина — сестра Анны. Бен — сын Нины.</li>
+      <li>Дэн — муж Нины и папа Бена.</li>
+      <li>Сокс — кот Лили и Макса.</li>
+    </ul>
+  </details>
+  <section aria-label="Тренажёр" id="trainer">
+    <div class="progress-row">
+      <progress id="progress" aria-label="Прогресс текущего круга"></progress>
+      <span id="count" aria-live="polite"></span>
+    </div>
+    <div class="card" id="card" aria-live="polite">
+      <span class="picture" id="picture" aria-hidden="true"></span>
+      <p class="context" id="context"></p>
+      <h2 id="prompt"></h2>
+      <div id="answer" hidden>
+        <h3 id="english" lang="en"></h3>
+        <p id="translation"></p>
+        <p id="example" lang="en"></p>
+        <p id="example-translation"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="listen">🔊 Послушать</button>
+      <button type="button" id="reveal">Показать ответ</button>
+    </div>
+    <p id="audio-status" role="status"></p>
+    <div class="actions" id="rating" hidden>
+      <button type="button" id="repeat">Повторить</button>
+      <button type="button" id="know">Знаю</button>
+    </div>
+  </section>
+  <section class="card" id="results" aria-label="Результат круга" hidden>
+    <h2>Круг завершён!</h2>
+    <p id="result" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" id="review">Повторить сложные</button>
+      <button type="button" id="restart">Пройти набор заново</button>
+    </div>
+  </section>
+  <section class="card story" id="story" aria-labelledby="story-title" hidden>
+    <h2 id="story-title">Расскажи о семье</h2>
+    <p>Послушай пример. Затем подставь свои имена и возраст или придумай вымышленную семью.</p>
+    <p id="model" lang="en">This is my uncle. His name is Dan. He is 36 years old. This is his wife, Nina. Her name is Nina. Their son Ben is my cousin.</p>
+    <button type="button" id="listen-story">🔊 Послушать пример</button>
+    <form id="story-form">
+      <label>Имя дяди <input name="uncle" maxlength="40" required></label>
+      <label>Возраст дяди <input name="age" type="number" min="1" max="120" required></label>
+      <label>Имя его жены <input name="wife" maxlength="40" required></label>
+      <label>Имя их сына <input name="son" maxlength="40" required></label>
+      <button type="submit">Собрать мой рассказ</button>
+    </form>
+    <div id="story-output" hidden>
+      <h3>Теперь прочитай вслух</h3>
+      <p id="story-text" lang="en" aria-live="polite"></p>
+      <button type="button" id="listen-result">🔊 Послушать мой рассказ</button>
+    </div>
+    <p id="story-audio-status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>
