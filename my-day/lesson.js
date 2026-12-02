@@ -61,12 +61,17 @@ function renderQuiz() {
   }
 
   const [sentence, answer, distractor, explanation] = items[index];
-  byId('sentence').textContent = choice === null ? sentence : sentence.replace('___', answer);
-  const options = (index + quiz) % 2 === 0 ? [answer, distractor] : [distractor, answer];
+  byId('sentence').textContent = choice === null ? sentence : sentence.replace(answer === '—' ? ' ___' : '___', answer === '—' ? '' : answer);
+  const options = Array.isArray(distractor) ? distractor
+    : (index + quiz) % 2 === 0 ? [answer, distractor] : [distractor, answer];
   for (const option of options) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = option;
+    if (option === '—') {
+      button.textContent = '— без предлога';
+      button.lang = 'ru';
+    }
     button.disabled = choice !== null;
     if (choice !== null && option === answer) button.classList.add('correct');
     if (choice === option && option !== answer) button.classList.add('incorrect');
