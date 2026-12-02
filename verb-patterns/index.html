@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verb Patterns | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css">
+<link rel="stylesheet" href="../my-day/day.css">
+<link rel="stylesheet" href="../my-workday/flashcards.css">
+<script defer src="../english-voice.js"></script>
+<script defer src="./patterns.js"></script>
+<script defer src="../my-workday/flashcards.js?v=school-cards"></script>
+<script defer src="../my-day/lesson.js"></script>
+<style>
+.pattern-rules { margin-top: 20px; }
+.pattern-rules li { margin: 10px 0; }
+#flashcard-russian { white-space: pre-line; }
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../">English with Asya</a><a href="../my-day/" lang="en">My School Day</a></header>
+<h1 lang="en">Verb Patterns</h1>
+<p class="intro">Когда после глагола ставить to, а когда добавлять -ing?</p>
+<details open class="pattern-rules">
+<summary>Коротко о правилах</summary>
+<ul>
+<li><strong lang="en">Verb + to + verb.</strong> После <i lang="en">want, plan, decide, hope, expect, offer, need, promise, refuse, learn, agree</i> часто используется <b lang="en">to</b> + базовая форма. <i lang="en">I decided to walk home.</i></li>
+<li><strong lang="en">Verb + verb‑ing.</strong> Используем <b>-ing</b> после <i lang="en">enjoy, mind, finish, suggest, avoid, keep, consider, practice, imagine, miss, give up, put off, admit, recommend</i>. <i lang="en">I enjoy walking home.</i></li>
+<li><strong>Обе формы.</strong> После <i lang="en">like, love, prefer, hate, start, begin, continue</i> можно использовать обе формы. <i lang="en">It started raining. / It started to rain.</i></li>
+<li><strong>Форма меняет смысл.</strong> <i lang="en">Stop talking</i> — перестать говорить, <i lang="en">stop to talk</i> — остановиться, чтобы поговорить. Другие пары с <i lang="en">try, forget, remember</i> есть в карточках.</li>
+<li><strong lang="en">Would.</strong> После <i lang="en">would like / love / prefer / hate</i> ставим <b lang="en">to</b>: <i lang="en">I’d love to come.</i> После <i lang="en">would rather</i> используем базовую форму: <i lang="en">I’d rather stay home.</i> <i lang="en">I’d</i> здесь означает <i lang="en">I would</i>.</li>
+</ul>
+</details>
+<nav aria-label="Части урока">
+<button type="button" data-panel="vocabulary" aria-pressed="true" lang="en">Vocabulary</button>
+<button type="button" data-panel="practice" aria-pressed="false" >Упражнения</button>
+</nav>
+<section id="vocabulary" aria-label="Vocabulary">
+<p class="instruction">Послушай выражение, вспомни перевод и нужную форму и нажми на карточку, чтобы себя проверить.</p>
+<p id="audio-status" role="status"></p>
+<div class="flashcard-picker">
+<label for="card-topic">Тема</label>
+<select id="card-topic"><option value="all">Все карточки</option></select>
+<span id="flashcard-count" aria-live="polite"></span>
+</div>
+<button type="button" class="card" id="flashcard-flip" aria-controls="flashcard-russian" aria-expanded="false">
+<span id="flashcard-icon" aria-hidden="true"></span>
+<strong id="flashcard-english" lang="en"></strong>
+<small id="flashcard-russian" hidden></small>
+<span id="flashcard-hint"></span>
+</button>
+<div class="actions flashcard-actions">
+<button type="button" id="flashcard-previous">Назад</button>
+<button type="button" id="flashcard-listen">🔊 Послушать</button>
+<button type="button" id="flashcard-next">Дальше</button>
+</div>
+<button class="primary" type="button" id="start-practice">К упражнениям</button>
+</section>
+<section id="practice" aria-label="Упражнения" hidden>
+<nav aria-label="Группа упражнений" class="quiz-nav">
+<button type="button" data-quiz="0" aria-pressed="true" lang="en">To + verb</button>
+<button type="button" data-quiz="1" aria-pressed="false" lang="en">Verb‑ing</button>
+<button type="button" data-quiz="2" aria-pressed="false" lang="en">Would</button>
+<button type="button" data-quiz="3" aria-pressed="false">Обе формы</button>
+</nav>
+<div class="progress-row"><progress id="quiz-progress" aria-label="Прогресс"></progress><span id="quiz-count"></span></div>
+<div class="card quiz-card">
+<h2 id="sentence" lang="en" tabindex="-1"></h2>
+<p id="quiz-instruction">Выбери правильный вариант.</p>
+<div class="actions" id="choices" lang="en"></div>
+<p id="feedback" role="status"></p>
+<button type="button" class="primary" id="next" hidden>Дальше</button>
+</div>
+</section>
+</main>
+</body>
+</html>
