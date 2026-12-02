@@ -6,9 +6,11 @@
 <title>My Workday | English with Asya</title>
 <link rel="stylesheet" href="../family/family.css">
 <link rel="stylesheet" href="../my-day/day.css">
+<link rel="stylesheet" href="./flashcards.css">
 <script defer src="../english-voice.js"></script>
 <script defer src="./workday.js"></script>
-<script defer src="../my-day/lesson.js"></script>
+<script defer src="./flashcards.js"></script>
+<script defer src="../my-day/lesson.js?v=workday-cards"></script>
 </head>
 <body>
 <main>
@@ -20,9 +22,24 @@
 <button type="button" data-panel="practice" aria-pressed="false" lang="en">Present Simple</button>
 </nav>
 <section id="vocabulary" aria-label="Vocabulary">
-<p class="instruction">Нажми на 🔊, послушай выражение и повтори вслух.</p>
+<p class="instruction">Послушай выражение, вспомни перевод и нажми на карточку, чтобы себя проверить.</p>
 <p id="audio-status" role="status"></p>
-<div id="word-groups"></div>
+<div class="flashcard-picker">
+<label for="card-topic">Тема</label>
+<select id="card-topic"><option value="all">Все карточки</option></select>
+<span id="flashcard-count" aria-live="polite"></span>
+</div>
+<button type="button" class="card" id="flashcard-flip" aria-controls="flashcard-russian" aria-expanded="false">
+<span id="flashcard-icon" aria-hidden="true"></span>
+<strong id="flashcard-english" lang="en"></strong>
+<small id="flashcard-russian" hidden></small>
+<span id="flashcard-hint"></span>
+</button>
+<div class="actions flashcard-actions">
+<button type="button" id="flashcard-previous">Назад</button>
+<button type="button" id="flashcard-listen">🔊 Послушать</button>
+<button type="button" id="flashcard-next">Дальше</button>
+</div>
 <p><a href="https://youtu.be/sMkzwmMs0jM" target="_blank" rel="noopener">Послушать диалог Эмили и Пола</a></p>
 <button class="primary" type="button" id="start-practice">К упражнениям</button>
 </section>

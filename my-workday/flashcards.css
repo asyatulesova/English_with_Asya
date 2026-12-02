@@ -1,0 +1,10 @@
+.flashcard-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 12px; }
+.flashcard-picker label { font-weight: 650; }
+.flashcard-picker select { font: inherit; color: inherit; border: 1px solid #899e92; border-radius: 8px; padding: 8px; min-height: 44px; max-width: 100%; background: white; }
+#flashcard-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+#flashcard-flip { width: 100%; display: grid; align-content: center; justify-items: center; gap: 8px; min-height: 240px; }
+#flashcard-icon { font-size: 3.5rem; line-height: 1.25; }
+#flashcard-english { font-size: clamp(1.4rem, 5vw, 2.25rem); line-height: 1.15; }
+#flashcard-russian, #flashcard-hint { color: #415e55; font-size: .875rem; }
+#flashcard-hint { text-decoration: underline; text-underline-offset: .2em; }
+.flashcard-actions button:disabled { opacity: .55; cursor: default; }

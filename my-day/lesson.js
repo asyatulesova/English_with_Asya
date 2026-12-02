@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
-for (const [heading, words] of groups) {
+const wordGroups = byId('word-groups');
+for (const [heading, words] of wordGroups ? groups : []) {
   const section = document.createElement('section');
   const title = document.createElement('h2');
   title.textContent = heading;
@@ -26,7 +27,7 @@ for (const [heading, words] of groups) {
     list.append(card);
   }
   section.append(title, list);
-  byId('word-groups').append(section);
+  wordGroups.append(section);
 }
 
 const panels = [...document.querySelectorAll('[data-panel]')];
