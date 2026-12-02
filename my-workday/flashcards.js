@@ -48,6 +48,7 @@ topic.onchange = () => {
 previous.onclick = () => goToCard(position - 1);
 nextCard.onclick = () => goToCard(position + 1);
 document.getElementById('flashcard-listen').onclick = () => {
-  window.englishVoice.speak([deck[position][1]], document.getElementById('audio-status'));
+  const english = deck[position][1];
+  window.englishVoice.speak([spokenAlternatives[english] || english], document.getElementById('audio-status'));
 };
 renderCard();
