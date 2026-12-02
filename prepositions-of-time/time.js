@@ -120,4 +120,12 @@ const quizzes = [[
     null,
     "Перед next week предлог не нужен."
   ]
-].map(([prompt, answer, , explanation]) => [prompt, answer, timeOptions, explanation])];
+].map(([prompt, answer, , explanation]) => [
+  prompt,
+  answer,
+  timeOptions.filter(option => !(
+    ((answer === 'in' || answer === '—') && option === 'during') ||
+    (answer === 'during' && option === 'at')
+  )),
+  explanation,
+])];
