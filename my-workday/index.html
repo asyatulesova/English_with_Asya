@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Workday | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css">
+<link rel="stylesheet" href="../my-day/day.css">
+<script defer src="../english-voice.js"></script>
+<script defer src="./workday.js"></script>
+<script defer src="../my-day/lesson.js"></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../">English with Asya</a><a href="../my-day/" lang="en">My Day</a></header>
+<h1 lang="en">My Workday</h1>
+<p class="intro">Лексика о рабочем дне из диалога Эмили и Пола и практика Present Simple.</p>
+<nav aria-label="Части урока">
+<button type="button" data-panel="vocabulary" aria-pressed="true" lang="en">Vocabulary</button>
+<button type="button" data-panel="practice" aria-pressed="false" lang="en">Present Simple</button>
+</nav>
+<section id="vocabulary" aria-label="Vocabulary">
+<p class="instruction">Нажми на 🔊, послушай выражение и повтори вслух.</p>
+<p id="audio-status" role="status"></p>
+<div id="word-groups"></div>
+<p><a href="https://youtu.be/sMkzwmMs0jM" target="_blank" rel="noopener">Послушать диалог Эмили и Пола</a></p>
+<button class="primary" type="button" id="start-practice">К упражнениям</button>
+</section>
+<section id="practice" aria-label="Present Simple" hidden>
+<details>
+<summary>Подсказка по Present Simple</summary>
+<ul lang="en">
+<li>I / you / we / they <strong>go</strong>. He / she <strong>goes</strong>.</li>
+<li>I <strong>don't go</strong>. She <strong>doesn't go</strong>.</li>
+<li><strong>Do</strong> you <strong>go</strong>? <strong>Does</strong> she <strong>go</strong>?</li>
+</ul>
+<p>После <b>do, does, don’t, doesn’t</b> ставим базовую форму.</p>
+</details>
+<nav aria-label="Тип предложения" class="quiz-nav">
+<button type="button" data-quiz="0" aria-pressed="true" lang="en">Affirmative</button>
+<button type="button" data-quiz="1" aria-pressed="false" lang="en">Negative</button>
+<button type="button" data-quiz="2" aria-pressed="false" lang="en">Questions</button>
+</nav>
+<div class="progress-row"><progress id="quiz-progress" aria-label="Прогресс"></progress><span id="quiz-count"></span></div>
+<div class="card quiz-card">
+<h2 id="sentence" lang="en" tabindex="-1"></h2>
+<p id="quiz-instruction">Выбери правильный вариант.</p>
+<div class="actions" id="choices" lang="en"></div>
+<p id="feedback" role="status"></p>
+<button type="button" class="primary" id="next" hidden>Дальше</button>
+</div>
+</section>
+</main>
+</body>
+</html>
