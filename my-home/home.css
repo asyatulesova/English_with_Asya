@@ -1,0 +1,18 @@
+#flashcard-icon { white-space: pre-line; line-height: 1.05; }
+#flashcard-russian { font-size: 1.45rem; font-weight: 700; }
+.practice { margin-top: 2rem; }
+figure { margin: 16px 0; }
+figcaption { font-weight: 700; margin-bottom: 8px; }
+.floorplan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #31534a; padding: 4px; border-radius: 12px; overflow: hidden; }
+.room { min-width: 0; display: grid; align-content: center; justify-items: center; gap: 9px; min-height: 110px; padding: 9px 4px; background: #fcf2dd; text-align: center; }
+.room:nth-child(even) { background: #e6f0f5; }
+.room.living { grid-column: 1 / -1; background: #eff5df; }
+.objects { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; font-size: 1.25rem; }
+.living .objects { flex-direction: column-reverse; }
+.furniture { background: white; border: 1px solid #b6c9bf; padding: 2px 5px; border-radius: 5px; font-size: .875rem; }
+#passage p { line-height: 1.85; }
+#passage select { font: inherit; color: inherit; background: white; border: 1px solid #839d90; border-radius: 6px; padding: 5px; }
+#passage select[data-result="correct"] { background: #deefe2; }
+#passage select[data-result="incorrect"] { background: #f9e5d1; }
+#flashcard-icon[data-word="in"] { display: grid; place-items: center; width: 74px; height: 64px; border: 3px solid #226b58; border-radius: 10px; background: #e4f0e8; font-size: 0; }
+#flashcard-icon[data-word="in"]::after { content: "🍎"; font-size: 32px; }

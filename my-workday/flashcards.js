@@ -17,11 +17,14 @@ let deck = allWords;
 let position = 0;
 let flipped = false;
 
+const showRussianFirst = typeof russianFirst !== 'undefined' && russianFirst;
+
 function renderCard() {
   const [icon, english, russian] = deck[position];
   picture.textContent = icon;
-  expression.textContent = english;
-  meaning.textContent = russian;
+  expression.textContent = showRussianFirst ? russian : english;
+  meaning.textContent = showRussianFirst ? english : russian;
+  if (showRussianFirst) picture.dataset.word = english;
   meaning.hidden = !flipped;
   flip.setAttribute('aria-expanded', String(flipped));
   hint.textContent = flipped ? 'Скрыть перевод' : 'Показать перевод';

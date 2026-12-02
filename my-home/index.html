@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Home | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css">
+<link rel="stylesheet" href="../my-day/day.css">
+<link rel="stylesheet" href="../my-workday/flashcards.css">
+<link rel="stylesheet" href="home.css">
+<script defer src="../english-voice.js"></script>
+<script defer src="home.js"></script>
+<script defer src="../my-workday/flashcards.js?v=my-home"></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../">На главную</a></header>
+<h1 lang="en">My Home</h1>
+<p class="intro">Выучи предлоги места и названия предметов, затем опиши квартиру по плану.</p>
+<section aria-labelledby="cards-title">
+<h2 id="cards-title">Карточки</h2>
+<p>Вспомни английское слово, затем нажми на карточку или послушай произношение.</p>
+<div class="flashcard-picker">
+<label for="card-topic">Набор</label>
+<select id="card-topic"><option value="all">Все карточки</option></select>
+<span id="flashcard-count" aria-live="polite"></span>
+</div>
+<button type="button" class="card" id="flashcard-flip" aria-controls="flashcard-russian" aria-expanded="false">
+<span id="flashcard-icon" aria-hidden="true"></span>
+<strong id="flashcard-english" lang="ru"></strong>
+<small id="flashcard-russian" lang="en" hidden></small>
+<span id="flashcard-hint"></span>
+</button>
+<div class="actions flashcard-actions">
+<button type="button" id="flashcard-previous">Назад</button>
+<button type="button" id="flashcard-listen">🔊 Послушать</button>
+<button type="button" id="flashcard-next">Дальше</button>
+</div>
+<p id="audio-status" role="status"></p>
+</section>
+<section aria-labelledby="practice-title" class="practice">
+<h2 id="practice-title">Опиши квартиру</h2>
+<details>
+<summary>Когда использовать there is и there are?</summary>
+<p><b lang="en">There is</b> — когда говорим об одном предмете: <i lang="en">There is a sofa in the living room.</i></p>
+<p><b lang="en">There are</b> — когда предметов несколько: <i lang="en">There are two chairs in the kitchen.</i></p>
+<p><i lang="en">There is a lamp on the table.</i> — На столе есть лампа. <i lang="en">The lamp is on the table.</i> — Лампа на столе.</p>
+</details>
+<figure>
+<figcaption>План квартиры</figcaption>
+<div class="floorplan" lang="en">
+  <div class="room"><strong>Bedroom 1</strong><div class="objects"><span title="Bed">🛏️</span><span class="furniture" title="Wardrobe">Wardrobe</span></div></div>
+  <div class="room"><strong>Bedroom 2</strong><div class="objects"><span title="Bed">🛏️</span><span title="Desk">🪑 Desk</span></div></div>
+  <div class="room living"><strong>Living room</strong><div class="objects"><span title="Sofa">🛋️</span><span title="Television above the sofa">📺</span></div></div>
+  <div class="room"><strong>Kitchen</strong><div class="objects"><span title="Chair">🪑</span><span class="furniture" title="Lamp on the table">💡<br>Table</span><span title="Chair">🪑</span></div><span class="furniture">Fridge</span></div>
+  <div class="room"><strong>Bathroom</strong><div class="objects"><span title="Bathtub">🛁</span><span class="furniture">Washing machine</span></div></div>
+</div>
+</figure>
+<p>Посмотри на план и заполни пропуски. Для каждого пропуска выбери один вариант.</p>
+<form id="home-exercise">
+<div id="passage" lang="en"></div>
+<div class="actions"><button class="primary" type="submit">Проверить</button><button type="reset">Начать заново</button></div>
+<p id="home-result" role="status"></p>
+</form>
+</section>
+</main>
+</body>
+</html>
