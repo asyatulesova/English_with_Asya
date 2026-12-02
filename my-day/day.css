@@ -1,0 +1,15 @@
+.word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+.word-card{background:white;border:1px solid #d2e1d6;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center}
+.word-card .illustration{grid-column:1/-1;font-size:2.25rem;line-height:1.5}
+.word-card strong,.word-card small{grid-column:1/-1;line-height:1.35}
+.word-card small{color:#415e55;font-size:.875rem;margin:5px 0 8px}
+.word-card button{justify-self:start;padding:6px 12px}
+#practice details{margin-top:18px}
+#practice details p{margin-bottom:0}
+.quiz-nav{margin-top:16px}
+.quiz-card{min-height:260px}
+.quiz-card .actions{margin:14px auto;max-width:480px}
+#feedback{min-height:1.5em}
+#choices button:disabled{cursor:default}
+#choices button.correct,.primary{background:#226b58;color:white}
+#choices button.incorrect{background:#f5e0bf}
