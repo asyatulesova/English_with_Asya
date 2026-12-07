@@ -1,0 +1,16 @@
+nav { margin-bottom: 20px; }
+.word-card { display: block; max-width: 460px; margin-inline: auto; padding-top: 16px; }
+.illustration { width: min(100%, 260px); aspect-ratio: 1; margin: auto; border-radius: 14px; background: #faf3e6 url("adjectives.webp") no-repeat; background-size: 600% 500%; clip-path: inset(2px round 12px); }
+#word { margin: 10px 0 0; }
+#translation { font-size: .875rem; color: #415e55; margin: 5px 0; }
+#forms { margin-bottom: 0; }
+#card-count { text-align: center; font-variant-numeric: tabular-nums; }
+#test-options button:disabled { cursor: default; }
+#test-options .correct, .primary { background: #226b58; color: white; }
+#test-options .incorrect { background: #f5e0bf; }
+.passage { margin: 16px 0; padding: 18px; border-radius: 16px; background: white; border: 1px solid #cddbd2; }
+.passage h2 { margin-top: 0; }
+.passage p { line-height: 2; }
+.passage select { font: inherit; color: inherit; background: white; border: 1px solid #839d90; border-radius: 6px; padding: 5px; max-width: 100%; }
+.passage select[aria-invalid="true"] { background: #f9e5d1; }
+.passage select[data-correct] { background: #deefe2; }

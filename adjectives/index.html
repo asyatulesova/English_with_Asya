@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative and Superlative Adjectives | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css">
+<link rel="stylesheet" href="../my-day/day.css">
+<link rel="stylesheet" href="adjectives.css">
+<script defer src="../english-voice.js"></script>
+<script defer src="adjectives.js"></script>
+</head>
+<body><main>
+<header><a class="brand" href="../">На главную</a></header>
+<h1 lang="en">Comparative and Superlative Adjectives</h1>
+<nav aria-label="Части урока">
+<button type="button" data-section="learn" aria-pressed="true">Учить слова</button>
+<button type="button" data-section="test" aria-pressed="false">Проверить слова</button>
+<button type="button" data-section="grammar" aria-pressed="false">Тексты с пропусками</button>
+</nav>
+<section id="learn" aria-label="Учить слова">
+<div class="card word-card">
+<div id="illustration" class="illustration" aria-hidden="true"></div>
+<h2 id="word" lang="en"></h2>
+<p id="translation"></p>
+<p id="forms" lang="en"></p>
+</div>
+<p id="card-count" aria-live="polite"></p>
+<div class="actions">
+<button id="prev" type="button">Назад</button>
+<button id="listen" type="button">🔊 Послушать</button>
+<button id="forward" type="button">Дальше</button>
+</div>
+<p id="audio-status" role="status"></p>
+</section>
+<section id="test" aria-label="Проверить слова" hidden>
+<p>Выбери английское прилагательное по русскому переводу.</p>
+<div class="card">
+<p id="test-progress" aria-live="polite"></p>
+<h2 id="test-word" tabindex="-1"></h2>
+<div class="actions" id="test-options" lang="en"></div>
+<p id="test-feedback" role="status"></p>
+<button id="test-next" type="button" class="primary" hidden>Дальше</button>
+</div>
+</section>
+<section id="grammar" aria-label="Тексты с пропусками" hidden>
+<details open>
+<summary>Коротко о правилах</summary>
+<ul>
+<li><b>Comparative</b> — сравниваем: <i lang="en">This train is faster than the bus.</i></li>
+<li><b>Superlative</b> — выделяем один из группы: <i lang="en">This is the fastest train of the three.</i></li>
+<li>Короткие слова обычно получают <b>-er / -est</b>: <i lang="en">small → smaller → the smallest</i>. У <i lang="en">big</i> удваиваем <b>g</b>, а в <i lang="en">happy</i> меняем <b>y</b> на <b>i</b>.</li>
+<li>С длинными словами обычно используем <b lang="en">more / the most</b>: <i lang="en">more interesting → the most interesting</i>.</li>
+<li>Запомни: <i lang="en">good → better → the best</i>, <i lang="en">bad → worse → the worst</i>.</li>
+</ul>
+</details>
+<p>Прочитай каждый текст и выбери подходящую форму. Смотри, что сравнивают в предложении.</p>
+<div id="passages"></div>
+</section>
+</main></body></html>
