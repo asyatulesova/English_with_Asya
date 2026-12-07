@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional Sentences | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css">
+<link rel="stylesheet" href="../my-day/day.css">
+<script defer src="conditionals.js"></script>
+<script defer src="../my-day/lesson.js"></script>
+</head>
+<body><main>
+<header><a class="brand" href="../">На главную</a></header>
+<h1 lang="en">Conditional Sentences</h1>
+<nav aria-label="Части урока">
+<button type="button" data-panel="vocabulary" aria-pressed="true">Правила</button>
+<button type="button" data-panel="practice" aria-pressed="false">Упражнения</button>
+</nav>
+<section id="vocabulary" aria-label="Правила">
+<h2>Факт, возможность или воображение?</h2>
+<p>Возьмём одну ситуацию: я опаздываю на автобус.</p>
+<h3 lang="en">Zero Conditional</h3>
+<p><strong>Так бывает обычно.</strong> Подходит для фактов, привычек и правил.</p>
+<p><b lang="en">If / when + Present Simple → Present Simple</b></p>
+<p><i lang="en">If I miss the bus, I walk to school.</i><br>Если я опаздываю на автобус, то иду в школу пешком. Так я обычно делаю.</p>
+<h3 lang="en">First Conditional</h3>
+<p><strong>Это может произойти.</strong> Говорим о реальной возможности в будущем и её результате.</p>
+<p><b lang="en">If + Present Simple → will + verb</b></p>
+<p><i lang="en">If I miss the bus tomorrow, I’ll walk to school.</i><br>Если завтра я опоздаю на автобус, пойду в школу пешком.</p>
+<h3 lang="en">Second Conditional</h3>
+<p><strong>Представим, что было бы.</strong> Говорим о воображаемой или маловероятной ситуации сейчас или в будущем.</p>
+<p><b lang="en">If + Past Simple → would + verb</b></p>
+<p><i lang="en">If I missed the bus tomorrow, I’d walk to school.</i><br>Если бы я завтра опоздала на автобус, я бы пошла в школу пешком. <i lang="en">Missed</i> здесь помогает выразить воображаемое условие, хотя речь о завтра.</p>
+<p><i lang="en">If I were you, I’d set an alarm.</i> — На твоём месте я бы поставила будильник.</p>
+<h2 lang="en">If, when, unless</h2>
+<ul>
+<li><b lang="en">If</b> — если. Событие возможно. <i lang="en">If I see Anna, I’ll tell her.</i> — Если увижу Анну, скажу ей.</li>
+<li><b lang="en">When</b> — когда. Событие ожидается или повторяется. <i lang="en">When I see Anna, I’ll tell her.</i> — Когда увижу Анну, скажу ей.</li>
+<li><b lang="en">Unless</b> — если не, если только не. <i lang="en">We’ll walk unless it rains.</i> — Мы пойдём пешком, если только не пойдёт дождь. Здесь <i lang="en">unless it rains</i> значит то же, что <i lang="en">if it doesn’t rain</i>.</li>
+</ul>
+<p>Когда говорим о будущем в этих конструкциях, в части с <b lang="en">if, when, unless</b> обычно ставим Present Simple. <b lang="en">Will</b> может стоять в части с результатом.</p>
+<button type="button" class="primary" id="start-practice">К упражнениям</button>
+</section>
+<section id="practice" aria-label="Упражнения" hidden>
+<nav aria-label="Группа упражнений" class="quiz-nav">
+<button type="button" data-quiz="0" aria-pressed="true">Узнай тип</button>
+<button type="button" data-quiz="1" aria-pressed="false">Выбери форму</button>
+<button type="button" data-quiz="2" aria-pressed="false">If, when, unless</button>
+</nav>
+<div class="progress-row"><progress id="quiz-progress" aria-label="Прогресс"></progress><span id="quiz-count"></span></div>
+<div class="card quiz-card">
+<h2 id="sentence" lang="en" tabindex="-1"></h2>
+<p id="quiz-instruction">Выбери правильный вариант.</p>
+<div class="actions" id="choices" lang="en"></div>
+<p id="feedback" role="status"></p>
+<button type="button" class="primary" id="next" hidden>Дальше</button>
+</div>
+</section>
+</main></body></html>
