@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Family Is Big | English with Asya</title>
+<link rel="stylesheet" href="../family/family.css"><link rel="stylesheet" href="../my-day/day.css">
+<link rel="stylesheet" href="lesson.css">
+<script defer src="../english-voice.js"></script><script defer src="family-adjectives.js"></script><script defer src="../my-day/lesson.js"></script>
+</head><body><main>
+<header><a class="brand" href="../">На главную</a><a href="../family/">Урок 1 · My Family</a></header>
+<h1 lang="en">My Family Is Big</h1>
+<p class="intro" lang="en">Adjectives · I am not · Am I?</p>
+<nav aria-label="Части урока">
+<button type="button" data-panel="vocabulary" aria-pressed="true">Карточки</button>
+<button type="button" data-panel="practice" aria-pressed="false">Упражнения</button>
+</nav>
+<section id="vocabulary" aria-label="Карточки">
+<p>Посмотри на картинку, послушай слово и повтори вслух.</p>
+<div class="card">
+<div id="picture" aria-hidden="true"></div>
+<h2 id="word" lang="en"></h2><p id="translation"></p>
+</div>
+<p id="card-count" aria-live="polite"></p>
+<div class="actions">
+<button type="button" id="card-back">Назад</button>
+<button type="button" id="card-audio">🔊 Послушать</button>
+<button type="button" id="card-forward">Дальше</button>
+</div>
+<p id="audio-status" role="status"></p>
+<button type="button" class="primary" id="start-practice">К упражнениям</button>
+</section>
+<section id="practice" aria-label="Упражнения" hidden>
+<details open>
+<summary>Как строить предложения с BE?</summary>
+<p>В английском <b lang="en">am / is / are</b> нужны даже там, где по-русски мы ничего не ставим: <i lang="en">My family is big.</i> — Моя семья большая.</p>
+<p lang="en"><b>I am</b> · <b>he / she / it is</b> · <b>you / we / they are</b>.</p>
+<ul>
+<li><b>Утверждение.</b> Кто? + <i lang="en">am / is / are</i> + какой? <i lang="en">I am happy.</i> — Я счастлива.</li>
+<li><b>Отрицание.</b> Поставь <i lang="en">not</i> после <i lang="en">am / is / are</i>. <i lang="en">I am not sad.</i> — Я не грустная.</li>
+<li><b>Вопрос.</b> Поставь <i lang="en">am / is / are</i> перед тем, о ком спрашиваешь. <i lang="en">Am I happy? Is your family big?</i></li>
+</ul>
+<p>Прилагательное не меняется: <i lang="en">I am happy. She is happy. We are happy.</i> Сокращения: <i lang="en">I’m not, isn’t, aren’t.</i></p>
+</details>
+<details open><summary>Семья Лили</summary>
+<p lang="en">I am Lily. I am young and happy. I am not sad. My family is big. My mother is kind. My father is tall. My brother Max is funny. He is not quiet. My grandmother is nice. My grandfather is old. My aunt is busy. My uncle is tired. My cousin Ben is small. He is hungry. We are happy.</p>
+</details>
+<nav aria-label="Группа упражнений" class="quiz-nav">
+<button type="button" data-quiz="0" aria-pressed="true">Вспомни слово</button>
+<button type="button" data-quiz="1" aria-pressed="false">Допиши про Лили</button>
+<button type="button" data-quiz="2" aria-pressed="false">Скажи «не»</button>
+<button type="button" data-quiz="3" aria-pressed="false">Задай вопрос</button>
+</nav>
+<div class="progress-row"><progress id="quiz-progress" aria-label="Прогресс"></progress><span id="quiz-count"></span></div>
+<div class="card quiz-card">
+<h2 id="sentence" lang="en" tabindex="-1"></h2>
+<p id="quiz-instruction">Выбери правильный вариант.</p>
+<div class="actions" id="choices" lang="en"></div>
+<p id="feedback" role="status"></p>
+<button type="button" class="primary" id="next" hidden>Дальше</button>
+</div>
+</section></main></body></html>
