@@ -42,7 +42,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({group,mode,state}))
 function fresh(){state={queue:data[group].cards.map((_,i)=>i),pos:0,repeat:[],round:1,back:false,done:false};save();render()}
 function choose(g,m=mode){group=g;mode=m;fresh()}
 function current(){return data[group].cards[state.queue[state.pos]]}
-function speak(text){if(window.englishVoice)englishVoice.speak([text],$('sound'));else $('sound').textContent='Озвучка не загрузилась. Обнови страницу.'}
+function speak(text){$('read-stop').click();if(window.englishVoice)englishVoice.speak([text],$('sound'));else $('sound').textContent='Озвучка не загрузилась. Обнови страницу.'}
 function render(){document.querySelectorAll('.group').forEach((b,i)=>b.classList.toggle('active',i===group));$('learn').classList.toggle('primary',mode==='learn');$('test').classList.toggle('primary',mode==='test');$('instruction').textContent=mode==='learn'?'Посмотри на картинку, прослушай слово и произнеси вслух. Нажми на карточку, чтобы прочитать пример.':'Вспомни английское слово без картинки. Произнеси его и переверни карточку для проверки.';$('study').hidden=state.done;$('end').hidden=!state.done;if(state.done){$('end').replaceChildren();let h=document.createElement('h2');h.textContent='Круг завершён';$('end').append(h);let t=document.createElement('p');t.textContent=state.repeat.length?`Ещё повторить: ${state.repeat.length} из ${state.queue.length}.`:'Все карточки этого круга отмечены «Знаю».';$('end').append(t);if(state.repeat.length){let b=document.createElement('button');b.textContent='Повторить отмеченные';b.onclick=()=>{state.queue=[...state.repeat];state.repeat=[];state.pos=0;state.round++;state.back=false;state.done=false;save();render()};$('end').append(b)}if(mode==='learn'){let b=document.createElement('button');b.textContent='Перейти к проверке';b.onclick=()=>choose(group,'test');$('end').append(b)}let b=document.createElement('button');b.textContent='Снова весь набор';b.onclick=fresh;$('end').append(b);return}
 let c=current();$('progress').max=state.queue.length;$('progress').value=state.pos;$('status').textContent=`${data[group].name} · ${state.pos+1} / ${state.queue.length} · круг ${state.round}`;let reveal=mode==='learn'||state.back;$('word').textContent=reveal?c.en:c.ru;$('translation').textContent=reveal?c.ru:'';$('picture').hidden=!reveal;$('picture').style.display=reveal?'block':'none';showIllustration(c.tile);$('picture').setAttribute('aria-label',c.ru);$('example').textContent=state.back?c.ex:'';$('hint').textContent=state.back?'Нажми, чтобы перевернуть обратно':mode==='learn'?'Нажми: пример со словом':'Нажми: показать ответ';$('audio').hidden=!reveal;$('repeat').disabled=$('know').disabled=mode==='test'&&!state.back;}
 function flip(){state.back=!state.back;save();render()}
@@ -52,17 +52,42 @@ $('card').onclick=flip;$('card').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){
 try{let saved=JSON.parse(localStorage.getItem(KEY));if(!saved||!data[saved.group]||!['learn','test'].includes(saved.mode)||!Array.isArray(saved.state.queue)||!saved.state.queue.length||saved.state.queue.some(i=>!data[saved.group].cards[i])||(!saved.state.done&&saved.state.pos>=saved.state.queue.length))throw Error();({group,mode,state}=saved);render()}catch(e){fresh()}
 const questions=[["If I see Ronaldo tomorrow, I ___ for a photo.","will ask",["ask","will ask","would ask"],"Завтра — реальная возможность. После запятой ставим will + глагол."],["If I had the chance to play for Real Madrid, I ___ excited.","would be",["am","will be","would be"],"Это воображаемая ситуация: if I had → I would be."],["When I see Ronaldo on TV, I ___ him play. (Обычно.)","watch",["watch","will watch","would watch"],"Это привычка. Используем Present Simple."],["If I ___ more time now, I would practise every day.","had",["have","had","will have"],"В Second Conditional в части с if ставим Past Simple."],["If I don’t understand a word, I ___ for help. (Обычно.)","ask",["ask","will ask","would ask"],"Обе части стоят в Present Simple, потому что речь о привычке."],["If I practise tonight, I ___ better prepared tomorrow.","will be",["am","will be","would be"],"Реальное условие в будущем: if I practise → I will be."],["If I were Alex, I would ask my family for advice.","Second",["Zero","First","Second"],"Говорящий представляет себя на месте Алекса."],["If Alex joins the club, he’ll meet new people.","First",["Second","Zero","First"],"Алекс действительно может вступить в клуб."],["When players train regularly, their skills improve.","Zero",["First","Zero","Second"],"Это общая закономерность."],["___ the match ends, I’ll text you. (Когда закончится матч.)","When",["If","When","Unless"],"Окончание матча ожидается. When указывает время."],["We’ll play outside ___ it rains. (Если только не пойдёт дождь.)","unless",["when","if","unless"],"Unless it rains = if it doesn’t rain."]];
 (function(){
- const paragraphs=[...document.querySelectorAll('.reading p')];
+ const buttons=[...document.querySelectorAll('[data-read]')];
  const status=$('reading-status');
- function read(selection){
-   const chunks=selection.flatMap(paragraph=>paragraph.textContent.split(/(?<=[.!?])\s+/));
-   if(window.englishVoice)window.englishVoice.speak(chunks,status);
-   else status.textContent='Озвучка не загрузилась.';
+ const recording=new Audio();
+ let playRequest=0;
+ let lastParagraph=0;
+
+ async function playParagraph(paragraph){
+   const request=++playRequest;
+   recording.src=`ronaldo-${paragraph+1}.mp3`;
+   status.textContent=`Абзац ${paragraph+1} из ${buttons.length}`;
+   recording.onended=()=>{
+     if(request!==playRequest)return;
+     if(paragraph<lastParagraph)playParagraph(paragraph+1);
+     else status.textContent='';
+   };
+   try{
+     await recording.play();
+   }catch{
+     if(request===playRequest)status.textContent='Не удалось воспроизвести запись. Попробуй нажать ещё раз.';
+   }
  }
- $('read-all').onclick=()=>read(paragraphs);
- $('read-stop').onclick=()=>{window.speechSynthesis?.cancel();status.textContent='';};
- document.querySelectorAll('[data-read]').forEach(button=>{
-   button.onclick=()=>read([paragraphs[Number(button.dataset.read)]]);
+ function read(first,last){
+   window.speechSynthesis?.cancel();
+   lastParagraph=last;
+   playParagraph(first);
+ }
+ $('read-all').onclick=()=>read(0,buttons.length-1);
+ $('read-stop').onclick=()=>{
+   ++playRequest;
+   recording.pause();
+   window.speechSynthesis?.cancel();
+   status.textContent='';
+ };
+ buttons.forEach(button=>{
+   const paragraph=Number(button.dataset.read);
+   button.onclick=()=>read(paragraph,paragraph);
  });
  let index=0,score=0;
  const next=$('grammar-next');
